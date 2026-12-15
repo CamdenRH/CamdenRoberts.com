@@ -1,4 +1,3 @@
-
 {
   "name": "camdenroberts",
   "version": "1.0.0",
@@ -6,6 +5,9 @@
   "description": "Personal portfolio website with a TypeScript contact API running on Cloudflare Pages Functions.",
   "type": "commonjs",
   "scripts": {
+    "gallery": "node scripts/generate-gallery.cjs",
+    "build": "npm run gallery",
+    "predev": "npm run gallery",
     "dev": "wrangler pages dev public",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -15,6 +17,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261117.1",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vitest": "5.1.0",
     "wrangler": "^4.164.0"

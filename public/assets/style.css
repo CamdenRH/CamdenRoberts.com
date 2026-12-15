@@ -18,7 +18,8 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -466,7 +467,9 @@ h3 {
     }
 
     .foot .container {
-        display: block
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
     }
 
     .process {
@@ -899,4 +902,100 @@ h3 {
     width: 100%;
     max-width: 100%;
     height: auto;
+}
+
+@media (max-width: 840px) {
+    .nav .btn {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav {
+        flex-direction: column;
+        height: auto;
+        gap: 0;
+        padding-block: 10px 2px;
+    }
+
+    .nav .links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+    }
+
+    .nav .links a {
+        padding-block: 11px;
+    }
+}
+
+/* ========================================
+   Homepage Photography Overview
+   ======================================== */
+
+.photography-overview {
+    align-items: center;
+}
+
+
+/* Photography Collage */
+
+.photo-preview {
+    display: grid;
+
+    grid-template-columns: 1fr 1.15fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    aspect-ratio: 1.45;
+
+    gap: 6px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+}
+
+
+/* Individual Photographs */
+
+.photo-preview img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    object-fit: cover;
+}
+
+
+/* Portrait photograph occupies both rows */
+
+.photo-preview img:first-child {
+    grid-row: span 2;
+}
+
+
+/* Hover Interaction */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .photo-preview img {
+        transition: filter .4s ease;
+    }
+
+    .photo-preview:hover img {
+        filter: brightness(1.12);
+    }
+
+}
+
+
+/* Keyboard Accessibility */
+
+.photo-preview:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
 }

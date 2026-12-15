@@ -1,0 +1,431 @@
+/* ========================================
+   Gallery Layout
+   ======================================== */
+
+.gallery {
+    --gallery-gap: clamp(4px, .65vw, 10px);
+
+    display: grid;
+    gap: var(--gallery-gap);
+
+    padding-bottom: 64px;
+}
+
+
+/* ========================================
+   Photograph Rows
+   ======================================== */
+
+.photo-row {
+    display: flex;
+    gap: var(--gallery-gap);
+}
+
+.photo-row button {
+    position: relative;
+
+    flex: var(--ratio) 1 0;
+    aspect-ratio: var(--ratio);
+
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: var(--bg2);
+    color: var(--muted);
+
+    overflow: hidden;
+
+    cursor: zoom-in;
+}
+
+.photo-row button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   Photographs
+   ======================================== */
+
+.photo-row img {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+
+    transition:
+            opacity .55s ease,
+            transform .8s cubic-bezier(.2, .65, .3, 1);
+}
+
+.photo-row img.ready {
+    opacity: 1;
+}
+
+
+/* ========================================
+   Hover Interaction
+   ======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .photo-row button:hover img {
+        transform: scale(1.025);
+    }
+
+}
+
+
+/* ========================================
+   Scroll Animation
+   ======================================== */
+
+.photo-row {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+.photo-row button {
+    opacity: 0;
+
+    transform:
+            translateY(var(--rise, 22px))
+            scale(.985);
+
+    transition:
+            opacity .24s ease,
+            transform .24s ease;
+}
+
+.photo-row.visible button,
+.photo-row button:focus-visible {
+    opacity: 1;
+
+    transform:
+            translateY(0)
+            scale(1);
+
+    transition:
+            opacity .48s ease-out,
+            transform .68s cubic-bezier(.2, .75, .25, 1);
+}
+
+
+/* Stagger photographs within each row */
+
+.photo-row.visible button:nth-child(1) {
+    transition-delay: 0ms;
+}
+
+.photo-row.visible button:nth-child(2) {
+    transition-delay: 55ms;
+}
+
+.photo-row.visible button:nth-child(3) {
+    transition-delay: 110ms;
+}
+
+.photo-row.visible button:nth-child(4) {
+    transition-delay: 165ms;
+}
+
+
+/* ========================================
+   Lightbox
+   ======================================== */
+
+#lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    width: 96vw;
+    height: 96dvh;
+
+    max-width: 96vw;
+    max-height: 96dvh;
+
+    padding: 0;
+    margin: auto;
+
+    border: none;
+
+    background: transparent;
+
+    overflow: hidden;
+
+    cursor: zoom-out;
+}
+
+#lightbox::backdrop {
+    background: rgba(8, 11, 13, .96);
+}
+
+
+/* Opening animation */
+
+#lightbox[open] {
+    animation:
+            lightbox-open .3s ease-out;
+}
+
+#lightbox[open]::backdrop {
+    animation:
+            backdrop-open .3s ease-out;
+}
+
+
+/* Closing animation */
+
+#lightbox[open].closing {
+    animation:
+            photo-close .23s ease-in both;
+}
+
+#lightbox[open].closing::backdrop {
+    animation:
+            shade-close .23s ease-in both;
+}
+
+
+/* Fullscreen photograph layers */
+
+#lightbox img {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    cursor: zoom-out;
+}
+
+
+/* Prevent background scrolling */
+
+html:has(#lightbox[open]) {
+    overflow: hidden;
+}
+
+
+/* Prevent page scrolling while viewing a photograph */
+
+html:has(#lightbox[open]) {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   Lightbox Close Button
+   ======================================== */
+
+#close-lightbox {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 50%;
+
+    background: rgba(16, 21, 23, .65);
+    color: var(--text);
+
+    backdrop-filter: blur(12px);
+
+    cursor: pointer;
+
+    transition:
+            color .2s ease,
+            border-color .2s ease,
+            background-color .2s ease;
+}
+
+#close-lightbox:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+
+    background: rgba(16, 21, 23, .9);
+}
+
+
+/* ========================================
+   Lightbox Animations
+   ======================================== */
+
+@keyframes lightbox-open {
+
+    from {
+        opacity: 0;
+        transform: scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes backdrop-open {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes photo-close {
+
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(.975);
+    }
+
+}
+
+@keyframes shade-close {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+
+}
+
+
+/* ========================================
+   Empty Gallery
+   ======================================== */
+
+.gallery-empty {
+    display: grid;
+    place-items: center;
+
+    min-height: 360px;
+
+    background: var(--bg2);
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    color: var(--muted);
+
+    font-size: 1rem;
+}
+
+
+/* ========================================
+   Mobile Layout
+   ======================================== */
+
+@media (max-width: 620px) {
+
+    .gallery {
+        --gallery-gap: 5px;
+
+        padding-bottom: 42px;
+    }
+
+    .photo-row {
+        flex-wrap: wrap;
+    }
+
+    .photo-row button {
+        flex: 1 1 100%;
+    }
+
+    .photo-row button.portrait {
+        flex-basis: 45%;
+    }
+
+    #lightbox,
+    #lightbox-image {
+        max-width: 100vw;
+        max-height: 100dvh;
+    }
+
+    .gallery-empty {
+        min-height: 240px;
+    }
+
+}
+
+@media (max-width: 430px) {
+
+    .photography h1 {
+        font-size: clamp(2rem, 10vw, 2.7rem);
+    }
+
+}
+
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .photo-row,
+    .photo-row button,
+    .photo-row img,
+    #lightbox[open],
+    #lightbox[open]::backdrop {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+    .photo-row button {
+        opacity: 1;
+    }
+
+}
