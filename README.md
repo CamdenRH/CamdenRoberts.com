@@ -10,7 +10,7 @@ running on Cloudflare Pages Functions, with server-side input validation and Clo
 **Requirements:** Node.js and npm.
 
 Start the local development server:
-`npx wrangler pages dev public` or `npm run dev`
+`npm run dev`
 
 The site will be available at http://localhost:8788
 
